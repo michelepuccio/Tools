@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neuroscienza della Motivazione per il Cambiamento - VERSIONE DEFINITIVA CORRETTA</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+        }
+        
+        .slide {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 4rem 2rem;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .neuro-card {
+            background: linear-gradient(145deg, #f8fafc 0%, #e2e8f0 100%);
+            border-left: 5px solid #667eea;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .technique-box {
+            background: linear-gradient(145deg, #ffffff 0%, #f1f5f9 100%);
+            border: 2px solid #e2e8f0;
+            transition: all 0.3s ease;
+        }
+        
+        .technique-box:hover {
+            border-color: #667eea;
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.15);
+        }
+        
+        .icon-circle {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+        }
+        
+        .step-number {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 1rem;
+        }
+        
+        .highlight-box {
+            background: linear-gradient(145deg, #fef7cd 0%, #fbbf24 20%, #fef7cd 100%);
+            border-left: 4px solid #f59e0b;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+
+    <!-- Slide 1: Titolo -->
+    <div class="slide gradient-bg text-white">
+        <div class="max-w-6xl mx-auto text-center">
+            <div class="icon-circle mx-auto mb-8">
+                <i class="fas fa-brain text-4xl text-white"></i>
+            </div>
+            <h1 class="text-6xl font-bold mb-6">Neuroscienza della Motivazione</h1>
+            <h2 class="text-3xl font-medium mb-8 opacity-90">Applicare i Principi di Andrew Huberman per Favorire il Cambiamento</h2>
+            <div class="flex justify-center items-center space-x-8 mt-12">
+                <div class="text-center">
+                    <i class="fas fa-bolt text-4xl mb-2"></i>
+                    <p class="text-lg">Epinefrina</p>
+                    <p class="text-sm opacity-75">Energia</p>
+                </div>
+                <div class="text-6xl opacity-50">+</div>
+                <div class="text-center">
+                    <i class="fas fa-target text-4xl mb-2"></i>
+                    <p class="text-lg">Dopamina</p>
+                    <p class="text-sm opacity-75">Motivazione</p>
+                </div>
+                <div class="text-6xl opacity-50">=</div>
+                <div class="text-center">
+                    <i class="fas fa-rocket text-4xl mb-2"></i>
+                    <p class="text-lg">Cambiamento</p>
+                    <p class="text-sm opacity-75">Successo</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 2: I Due Neuromodulatori -->
+    <div class="slide bg-white">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-5xl font-bold text-center mb-12 gradient-text">I Due Motori Neurochimici del Cambiamento</h2>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="neuro-card p-8 rounded-xl">
+                    <div class="flex items-center mb-6">
+                        <i class="fas fa-bolt text-4xl text-yellow-500 mr-4"></i>
+                        <h3 class="text-3xl font-bold text-gray-800">Epinefrina/Adrenalina</h3>
+                    </div>
+                    <div class="space-y-4">
+                        <p class="text-lg text-gray-700"><strong>Funzione:</strong> Il carburante dell'azione</p>
+                        <p class="text-lg text-gray-700"><strong>Quando serve:</strong> Per muoversi, agire, superare l'inerzia</p>
+                        <p class="text-lg text-gray-700"><strong>Nel cambiamento:</strong> Fornisce l'energia necessaria per uscire dalla zona di comfort</p>
+                        <div class="bg-yellow-50 p-4 rounded-lg mt-4">
+                            <p class="text-sm font-medium text-yellow-800">💡 Insight: L'energia non viene solo dal cibo, ma dalla neurotrasmissione!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="neuro-card p-8 rounded-xl">
+                    <div class="flex items-center mb-6">
+                        <i class="fas fa-target text-4xl text-purple-500 mr-4"></i>
+                        <h3 class="text-3xl font-bold text-gray-800">Dopamina</h3>
+                    </div>
+                    <div class="space-y-4">
+                        <p class="text-lg text-gray-700"><strong>Funzione:</strong> Il timone della motivazione</p>
+                        <p class="text-lg text-gray-700"><strong>Quando serve:</strong> Per desiderare, perseguire obiettivi</p>
+                        <p class="text-lg text-gray-700"><strong>Nel cambiamento:</strong> Dirige l'energia verso obiettivi specifici</p>
+                        <div class="bg-purple-50 p-4 rounded-lg mt-4">
+                            <p class="text-sm font-medium text-purple-800">💡 Insight: La dopamina è la "molecola del desiderio", non della ricompensa!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-12 text-center">
+                <div class="highlight-box p-6 rounded-xl max-w-4xl mx-auto">
+                    <h4 class="text-2xl font-bold text-amber-800 mb-3">Principio Chiave</h4>
+                    <p class="text-lg text-amber-700">Senza epinefrina (energia) è difficile uscire dall'inattività. Senza dopamina (direzione) l'energia si disperde. Insieme creano il movimento orientato verso il cambiamento.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 3: Tecniche per Aumentare l'Epinefrina -->
+    <div class="slide bg-gray-50">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-5xl font-bold text-center mb-12 gradient-text">Come Aumentare l'Epinefrina</h2>
+            <p class="text-xl text-center text-gray-600 mb-12">Tecniche pratiche per generare energia per l'azione</p>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="technique-box p-6 rounded-xl">
+                    <div class="icon-circle">
+                        <i class="fas fa-wind text-3xl text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-center mb-4">Protocollo di Respirazione</h3>
+                    <div class="space-y-3">
+                        <div class="flex items-center">
+                            <div class="step-number">1</div>
+                            <p>25 inspirazioni profonde (naso) + espirazioni (bocca)</p>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="step-number">2</div>
+                            <p>Trattenere il respiro 15-30 secondi</p>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="step-number">3</div>
+                            <p>Ripetere 2-3 cicli completi</p>
+                        </div>
+                    </div>
+                    <div class="bg-blue-50 p-3 rounded mt-4">
+                        <p class="text-sm text-blue-700"><strong>Risultato:</strong> Aumento naturale di vigilanza ed energia</p>
+                    </div>
+                </div>
+
+                <div class="technique-box p-6 rounded-xl">
+                    <div class="icon-circle">
+                        <i class="fas fa-snowflake text-3xl text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-center mb-4">Esposizione al Freddo</h3>
+                    <div class="space-y-3">
+                        <div class="flex items-center">
+                            <div class="step-number">1</div>
+                            <p>Doccia fredda 1-3 minuti</p>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="step-number">2</div>
+                            <p>Bagno ghiacciato (più intenso)</p>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="step-number">3</div>
+                            <p>Pratica graduale e sicura</p>
+                        </div>
+                    </div>
+                    <div class="bg-cyan-50 p-3 rounded mt-4">
+                        <p class="text-sm text-cyan-700"><strong>Risultato:</strong> Rilascio immediato di adrenalina</p>
+                    </div>
+                </div>
+
+                <div class="technique-box p-6 rounded-xl">
+                    <div class="icon-circle">
+                        <i class="fas fa-running text-3xl text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-center mb-4">Movimento Fisico</h3>
+                    <div class="space-y-3">
+                        <div class="flex items-center">
+                            <div class="step-number">1</div>
+                            <p>Esercizio fisico intenso</p>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="step-number">2</div>
+                            <p>Camminata veloce</p>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="step-number">3</div>
+                            <p>Qualsiasi attività corporea</p>
+                        </div>
+                    </div>
+                    <div class="bg-green-50 p-3 rounded mt-4">
+                        <p class="text-sm text-green-700"><strong>Risultato:</strong> Attivazione circuiti energia-motivazione</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-12">
+                <div class="bg-red-50 border-l-4 border-red-400 p-6 rounded">
+                    <div class="flex items-center mb-3">
+                        <i class="fas fa-exclamation-triangle text-red-500 mr-3"></i>
+                        <h4 class="text-xl font-bold text-red-800">Attenzione</h4>
+                    </div>
+                    <p class="text-red-700">Alti livelli di epinefrina + inattività = stress. Il movimento è essenziale per canalizzare l'energia prodotta.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 4: La Dopamina nel Cambiamento -->
+    <div class="slide bg-white">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-5xl font-bold text-center mb-12 gradient-text">Utilizzare la Dopamina per il Cambiamento</h2>
+
+            <div class="grid md:grid-cols-2 gap-12">
+                <div>
+                    <h3 class="text-3xl font-bold mb-6 text-gray-800">Principi Fondamentali</h3>
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <i class="fas fa-lightbulb text-2xl text-yellow-500 mr-4 mt-1"></i>
+                            <div>
+                                <h4 class="text-xl font-semibold mb-2">La Dopamina è Desiderio</h4>
+                                <p class="text-gray-700">Non si ottiene dalla ricompensa, ma dal volere qualcosa. È l'entusiasmo per l'obiettivo, non la soddisfazione di raggiungerlo.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start">
+                            <i class="fas fa-chart-line text-2xl text-blue-500 mr-4 mt-1"></i>
+                            <div>
+                                <h4 class="text-xl font-semibold mb-2">Ciclo Dopaminergico</h4>
+                                <p class="text-gray-700">Desiderio → Azione → Raggiungimento → Crollo → Reset → Nuovo Desiderio. Comprendere questo ciclo è cruciale.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start">
+                            <i class="fas fa-link text-2xl text-green-500 mr-4 mt-1"></i>
+                            <div>
+                                <h4 class="text-xl font-semibold mb-2">Connessione Biochimica</h4>
+                                <p class="text-gray-700">L'epinefrina è prodotta dalla dopamina. Non può esistere motivazione (dopamina) senza energia (epinefrina).</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-3xl font-bold mb-6 text-gray-800">Applicazioni Pratiche</h3>
+                    <div class="space-y-4">
+                        <div class="bg-gradient-to-r from-purple-50 to-blue-50 p-4 rounded-lg border-l-4 border-purple-500">
+                            <h5 class="font-semibold text-lg mb-2">1. Micro-Obiettivi</h5>
+                            <p class="text-gray-700">Spezzare grandi cambiamenti in piccoli traguardi per mantenere attivo il sistema dopaminergico.</p>
+                        </div>
+
+                        <div class="bg-gradient-to-r from-blue-50 to-green-50 p-4 rounded-lg border-l-4 border-blue-500">
+                            <h5 class="font-semibold text-lg mb-2">2. Focus sul Processo</h5>
+                            <p class="text-gray-700">Concentrarsi sull'azione e il progresso, non solo sul risultato finale.</p>
+                        </div>
+
+                        <div class="bg-gradient-to-r from-green-50 to-yellow-50 p-4 rounded-lg border-l-4 border-green-500">
+                            <h5 class="font-semibold text-lg mb-2">3. Movimento + Obiettivi</h5>
+                            <p class="text-gray-700">Combinare attività fisica con la definizione di obiettivi per amplificare entrambi i sistemi.</p>
+                        </div>
+
+                        <div class="bg-gradient-to-r from-yellow-50 to-red-50 p-4 rounded-lg border-l-4 border-yellow-500">
+                            <h5 class="font-semibold text-lg mb-2">4. Gestire i Crolli</h5>
+                            <p class="text-gray-700">Dopo aver raggiunto un obiettivo, prepararsi al calo naturale e pianificare il prossimo traguardo.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-12">
+                <div class="highlight-box p-6 rounded-xl">
+                    <h4 class="text-2xl font-bold text-amber-800 mb-3 text-center">Formula del Cambiamento Neuroscientificamente Informato</h4>
+                    <div class="flex items-center justify-center space-x-4 text-lg font-medium text-amber-700">
+                        <span>ENERGIA (Epinefrina)</span>
+                        <i class="fas fa-plus"></i>
+                        <span>DIREZIONE (Dopamina)</span>
+                        <i class="fas fa-plus"></i>
+                        <span>MOVIMENTO (Azione)</span>
+                        <i class="fas fa-equals"></i>
+                        <span class="bg-amber-200 px-3 py-1 rounded">CAMBIAMENTO SOSTENIBILE</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 5: Protocolli Pratici Integrati -->
+    <div class="slide bg-gray-50">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-5xl font-bold text-center mb-12 gradient-text">Protocolli Pratici per il Cambiamento</h2>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-white p-8 rounded-xl shadow-lg">
+                    <h3 class="text-3xl font-bold mb-6 text-center">🌅 Protocollo Mattutino</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-center p-3 bg-blue-50 rounded">
+                            <div class="bg-blue-600 text-white rounded-full w-8 h-8 flex items-center justify-center mr-3 font-bold">1</div>
+                            <div>
+                                <strong>Respirazione Energizzante</strong>
+                                <p class="text-sm text-gray-600">3 cicli da 25 respiri al risveglio</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center p-3 bg-teal-50 rounded">
+                            <div class="bg-purple-600 text-white rounded-full w-8 h-8 flex items-center justify-center mr-3 font-bold">2</div>
+                            <div>
+                                <strong>Doccia Fredda</strong>
+                                <p class="text-sm text-gray-600">2-3 minuti finali in acqua fredda</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center p-3 bg-green-50 rounded">
+                            <div class="bg-green-600 text-white rounded-full w-8 h-8 flex items-center justify-center mr-3 font-bold">3</div>
+                            <div>
+                                <strong>Definizione Obiettivi</strong>
+                                <p class="text-sm text-gray-600">3 micro-obiettivi per la giornata</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center p-3 bg-yellow-50 rounded">
+                            <div class="bg-yellow-600 text-white rounded-full w-8 h-8 flex items-center justify-center mr-3 font-bold">4</div>
+                            <div>
+                                <strong>Movimento</strong>
+                                <p class="text-sm text-gray-600">10-15 minuti di attività fisica</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-8 rounded-xl shadow-lg">
+                    <h3 class="text-3xl font-bold mb-6 text-center">📈 Protocollo di Resistenza</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-center p-3 bg-red-50 rounded">
+                            <div class="bg-red-600 text-white rounded-full w-8 h-8 flex items-center justify-center mr-3 font-bold">1</div>
+                            <div>
+                                <strong>Riconoscere la Resistenza</strong>
+                                <p class="text-sm text-gray-600">Sentimenti di procrastinazione o evitamento</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center p-3 bg-pink-50 rounded">
+                            <div class="bg-pink-600 text-white rounded-full w-8 h-8 flex items-center justify-center mr-3 font-bold">2</div>
+                            <div>
+                                <strong>Attivazione Rapida</strong>
+                                <p class="text-sm text-gray-600">1 ciclo di respirazione + movimento fisico</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center p-3 bg-purple-50 rounded">
+                            <div class="bg-purple-600 text-white rounded-full w-8 h-8 flex items-center justify-center mr-3 font-bold">3</div>
+                            <div>
+                                <strong>Micro-Azione</strong>
+                                <p class="text-sm text-gray-600">Un passo piccolissimo verso l'obiettivo</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center p-3 bg-indigo-50 rounded">
+                            <div class="bg-indigo-600 text-white rounded-full w-8 h-8 flex items-center justify-center mr-3 font-bold">4</div>
+                            <div>
+                                <strong>Celebrazione</strong>
+                                <p class="text-sm text-gray-600">Riconoscere il progresso (rinforzo dopaminergico)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-12">
+                <div class="bg-gradient-to-r from-blue-500 to-purple-600 text-white p-8 rounded-xl">
+                    <h4 class="text-2xl font-bold mb-4 text-center">💡 Principio Chiave per l'Implementazione</h4>
+                    <div class="text-center text-lg">
+                        <p class="mb-4">"Il movimento è il modo in cui parliamo, mangiamo, ci riproduciamo. Il movimento è tutto."</p>
+                        <p class="text-blue-100"><strong>- Andrew Huberman</strong></p>
+                    </div>
+                    <div class="mt-6 grid md:grid-cols-3 gap-4 text-center">
+                        <div class="bg-white bg-opacity-20 p-4 rounded">
+                            <i class="fas fa-bolt text-2xl mb-2"></i>
+                            <p><strong>Epinefrina</strong><br>Motore sotto il movimento</p>
+                        </div>
+                        <div class="bg-white bg-opacity-20 p-4 rounded">
+                            <i class="fas fa-compass text-2xl mb-2"></i>
+                            <p><strong>Dopamina</strong><br>Timone che ci guida</p>
+                        </div>
+                        <div class="bg-white bg-opacity-20 p-4 rounded">
+                            <i class="fas fa-rocket text-2xl mb-2"></i>
+                            <p><strong>Movimento</strong><br>Mezzo di cambiamento</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 6: Applicazione nel Processo di Cambiamento -->
+    <div class="slide bg-white">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-5xl font-bold text-center mb-12 gradient-text">Integrazione con il Processo di Cambiamento</h2>
+            
+            <div class="space-y-8">
+                <div class="bg-red-50 border-l-4 border-red-500 p-6 rounded-lg">
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-stop-circle text-3xl text-red-500 mr-4"></i>
+                        <h3 class="text-2xl font-bold text-red-800">Endings (Fini)</h3>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <h4 class="font-semibold text-red-700 mb-2">Sfide Neurochimiche:</h4>
+                            <ul class="text-red-600 space-y-1">
+                                <li>• Aumento naturale di stress (epinefrina)</li>
+                                <li>• Resistenza al cambiamento</li>
+                                <li>• Perdita di motivazione familiare</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-red-700 mb-2">Strategie Neuroscientifiche:</h4>
+                            <ul class="text-red-600 space-y-1">
+                                <li>• Usare l'energia dello stress per l'azione</li>
+                                <li>• Protocollo di respirazione per gestire l'ansia</li>
+                                <li>• Definire micro-obiettivi per la transizione</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-yellow-50 border-l-4 border-yellow-500 p-6 rounded-lg">
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-question-circle text-3xl text-yellow-500 mr-4"></i>
+                        <h3 class="text-2xl font-bold text-yellow-800">Neutral Zone (Zona Neutrale)</h3>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <h4 class="font-semibold text-yellow-700 mb-2">Sfide Neurochimiche:</h4>
+                            <ul class="text-yellow-600 space-y-1">
+                                <li>• Confusione del sistema dopaminergico</li>
+                                <li>• Perdita di direzione chiara</li>
+                                <li>• Energia dispersa senza focus</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-yellow-700 mb-2">Strategie Neuroscientifiche:</h4>
+                            <ul class="text-yellow-600 space-y-1">
+                                <li>• Creare obiettivi di esplorazione</li>
+                                <li>• Mantenere routine di movimento</li>
+                                <li>• Sperimentare con nuove attivazioni</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-green-50 border-l-4 border-green-500 p-6 rounded-lg">
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-play-circle text-3xl text-green-500 mr-4"></i>
+                        <h3 class="text-2xl font-bold text-green-800">New Beginnings (Nuovi Inizi)</h3>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <h4 class="font-semibold text-green-700 mb-2">Opportunità Neurochimiche:</h4>
+                            <ul class="text-green-600 space-y-1">
+                                <li>• Nuovo sistema di ricompense</li>
+                                <li>• Fresh dopaminergic pathways</li>
+                                <li>• Energia per implementazione</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-green-700 mb-2">Strategie Neuroscientifiche:</h4>
+                            <ul class="text-green-600 space-y-1">
+                                <li>• Protocolli mattutini per nuove abitudini</li>
+                                <li>• Celebrazione di micro-progressi</li>
+                                <li>• Integrazione movimento + nuovi obiettivi</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-12 text-center">
+                <div class="bg-gradient-to-r from-purple-100 to-blue-100 p-8 rounded-xl border-2 border-purple-300">
+                    <h4 class="text-2xl font-bold text-purple-800 mb-4">Takeaway Fondamentale</h4>
+                    <p class="text-lg text-purple-700 max-w-4xl mx-auto">
+                        Il processo di cambiamento non è solo psicologico, ma profondamente neurochimico. 
+                        Comprendere e lavorare con i nostri sistemi di epinefrina e dopamina ci permette di 
+                        <strong>trasformare la resistenza in energia</strong> e <strong>l'incertezza in opportunità di crescita</strong>.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 7: Riepilogo e Piano d'Azione -->
+    <div class="slide gradient-bg text-white">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-5xl font-bold text-center mb-12">Piano d'Azione Neuroscientificamente Informato</h2>
+            
+            <div class="grid md:grid-cols-3 gap-8 mb-12">
+                <div class="bg-white bg-opacity-20 p-6 rounded-xl text-center">
+                    <i class="fas fa-calendar-day text-4xl mb-4"></i>
+                    <h3 class="text-2xl font-bold mb-4">Quotidiano</h3>
+                    <ul class="space-y-2 text-left">
+                        <li>✓ Protocollo respirazione mattutino</li>
+                        <li>✓ Doccia fredda (2-3 min)</li>
+                        <li>✓ 3 micro-obiettivi giornalieri</li>
+                        <li>✓ Movimento fisico regolare</li>
+                    </ul>
+                </div>
+
+                <div class="bg-white bg-opacity-20 p-6 rounded-xl text-center">
+                    <i class="fas fa-calendar-week text-4xl mb-4"></i>
+                    <h3 class="text-2xl font-bold mb-4">Settimanale</h3>
+                    <ul class="space-y-2 text-left">
+                        <li>✓ Revisione obiettivi settimanali</li>
+                        <li>✓ Celebrazione progressi</li>
+                        <li>✓ Aggiustamento strategie</li>
+                        <li>✓ Pianificazione nuove sfide</li>
+                    </ul>
+                </div>
+
+                <div class="bg-white bg-opacity-20 p-6 rounded-xl text-center">
+                    <i class="fas fa-calendar-alt text-4xl mb-4"></i>
+                    <h3 class="text-2xl font-bold mb-4">Emergenza</h3>
+                    <ul class="space-y-2 text-left">
+                        <li>✓ Respirazione rapida (1 ciclo)</li>
+                        <li>✓ Movimento immediato</li>
+                        <li>✓ Micro-azione minima</li>
+                        <li>✓ Reset e riprogettazione</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="text-center">
+                <h3 class="text-3xl font-bold mb-6">I Tuoi Prossimi Passi</h3>
+                <div class="bg-white bg-opacity-10 p-8 rounded-xl max-w-4xl mx-auto">
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div>
+                            <h4 class="text-xl font-bold mb-4">🎯 Scegli la tua tecnica preferita:</h4>
+                            <div class="space-y-2 text-left">
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="mr-3 scale-125">
+                                    <span>Protocollo respirazione 25+25+25</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="mr-3 scale-125">
+                                    <span>Doccia fredda quotidiana</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="mr-3 scale-125">
+                                    <span>Micro-obiettivi giornalieri</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="mr-3 scale-125">
+                                    <span>Movimento + obiettivi</span>
+                                </label>
+                            </div>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold mb-4">📝 Il tuo impegno personale:</h4>
+                            <p class="text-left mb-4">Per i prossimi 7 giorni sperimenterò:</p>
+                            <div class="bg-white bg-opacity-20 p-4 rounded text-gray-300 text-left">
+                                <i>Scrivi qui la tua tecnica scelta e quando la praticherai...</i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-12 text-center">
+                <div class="text-2xl font-light opacity-90">
+                    "Il cambiamento inizia con il movimento.<br>
+                    Il movimento inizia con la decisione.<br>
+                    La decisione inizia... <strong>adesso</strong>."
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
