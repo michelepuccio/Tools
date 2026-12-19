@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sales Score</title>
+<meta name="claude:search" content="App per venditori che trasforma l'attività commerciale in un titolo da seguire come in borsa: ogni visita, chiamata, email o WhatsApp è un tap che fa salire il punteggio. Grafico in stile app di trading su sfondo nero, obiettivo giornaliero ad anello, livelli, serie di giorni attivi, badge e confronto settimana su settimana. Simile a un activity tracker o a una gamification CRM.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#000;--card:#111214;--line:#24262a;--ink:#fff;--mute:#8e939b;--up:#21d07a;--down:#ff4d4f;--acc:#21d07a}
+:root[data-theme=light]{color-scheme:light;--bg:#fff;--card:#f3f4f6;--line:#e3e5e8;--ink:#0a0a0a;--mute:#6b7079;--up:#0fa15a;--down:#e0262a;--acc:#0fa15a}
+@media(prefers-color-scheme:light){:root:not([data-theme=dark]){color-scheme:light;--bg:#fff;--card:#f3f4f6;--line:#e3e5e8;--ink:#0a0a0a;--mute:#6b7079;--up:#0fa15a;--down:#e0262a;--acc:#0fa15a}}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+main{max-width:1180px;margin:0 auto;padding:20px max(16px,4vw) 60px}
+h1,h2,.big{font-family:"Inter Tight",Inter,sans-serif}
+h1{font-size:15px;font-weight:600;color:var(--mute);margin:0}
+h2{font-size:22px;font-weight:600;margin:0 0 14px;line-height:1.1}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.lvl{display:flex;align-items:center;gap:8px;background:var(--card);border-radius:999px;padding:6px 14px 6px 6px;font-size:14px;font-weight:600}
+.lvl b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:13px}
+.grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);margin-top:18px}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.big{font-size:clamp(44px,8vw,64px);font-weight:700;line-height:1.02;letter-spacing:-.02em;margin:6px 0 4px}
+.big small{font-size:.42em;font-weight:600;color:var(--mute);margin-left:6px}
+.delta{font-weight:600;font-size:16px}
+.up{color:var(--up)}.down{color:var(--down)}.flat{color:var(--mute)}
+#chart{position:relative;height:clamp(220px,36vh,340px);margin:18px -4px 0;touch-action:pan-y}
+#chart svg{width:100%;height:100%;display:block}
+#tip{position:absolute;top:0;transform:translateX(-50%);font-size:13px;color:var(--mute);white-space:nowrap;pointer-events:none}
+.ranges{display:flex;gap:6px;margin-top:10px}
+.ranges button{flex:1;min-height:40px;border-radius:10px;font-weight:600;font-size:14px;color:var(--mute)}
+.ranges button[aria-pressed=true]{background:var(--card);color:var(--ink)}
+.acts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:22px}
+.act{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 6px 14px;border-radius:18px;background:var(--card);transition:transform .12s}
+.act:active{transform:scale(.94)}
+.act[disabled]{opacity:.45}
+.act svg{width:30px;height:30px}
+.act span{font-weight:600;font-size:14px}
+.act em{font-style:normal;font-size:13px;color:var(--mute)}
+.cli{display:flex;gap:8px;margin-top:14px}
+.cli input{flex:1;font:inherit;font-size:16px;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 14px;min-height:46px}
+.side{display:flex;flex-direction:column;gap:16px}
+.card{background:var(--card);border-radius:20px;padding:20px}
+.goal{display:grid;grid-template-columns:120px minmax(0,1fr);gap:18px;align-items:center}
+.ring{position:relative;width:120px;height:120px}
+.ring svg{transform:rotate(-90deg)}
+.ring div{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;font-family:"Inter Tight";font-weight:700;font-size:26px;line-height:1}
+.ring div small{display:block;font:500 13px Inter;color:var(--mute);margin-top:4px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat b{display:block;font-family:"Inter Tight";font-size:26px;line-height:1.1}
+.stat span{font-size:13px;color:var(--mute)}
+.bar{height:8px;border-radius:8px;background:var(--line);overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:8px;transition:width .4s}
+.mute{color:var(--mute);font-size:14px}
+.row{display:grid;grid-template-columns:96px minmax(0,1fr) 60px;gap:10px;align-items:center;margin:10px 0;font-size:14px}
+.row .tw{display:flex;flex-direction:column;gap:4px}
+.row .tw i{display:block;height:10px;border-radius:5px;background:var(--ink)}
+.row .tw i.prev{background:var(--line)}
+.row b{text-align:right;font-weight:600}
+.lower{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+@media(max-width:960px){.lower{grid-template-columns:minmax(0,1fr)}}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px}
+.bdg{text-align:center;font-size:13px;line-height:1.25;padding:12px 6px;border-radius:14px;border:1px solid var(--line);color:var(--mute)}
+.bdg svg{width:34px;height:34px;display:block;margin:0 auto 6px}
+.bdg.on{color:var(--ink);border-color:var(--acc)}
+.bdg.on svg{color:var(--acc)}
+ul{list-style:none;margin:0;padding:0}
+.feed li,.clients li{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.feed li:last-child,.clients li:last-child{border:0}
+.ic{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--bg)}
+.ic svg{width:18px;height:18px}
+.grow{flex:1;min-width:0}
+.grow b{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.grow span{color:var(--mute);font-size:13px}
+.del{width:36px;height:36px;border-radius:50%;color:var(--mute);font-size:20px;line-height:1}
+.del:hover{background:var(--line);color:var(--ink)}
+.pts{font-weight:600;color:var(--up)}
+.empty{color:var(--mute);font-size:14px;padding:8px 0}
+#toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,140%);background:var(--ink);color:var(--bg);border-radius:14px;padding:12px 10px 12px 18px;display:flex;align-items:center;gap:14px;font-weight:600;font-size:15px;transition:transform .25s;z-index:9;max-width:calc(100% - 32px)}
+#toast.show{transform:translate(-50%,0)}
+#toast button{color:var(--bg);background:color-mix(in srgb,var(--bg) 18%,transparent);border-radius:10px;padding:8px 12px;font-size:14px;min-height:40px}
+.set{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:14px;color:var(--mute)}
+.set input{width:80px;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+#note{font-size:13px;color:var(--mute);margin-top:10px;min-height:1em}
+.pop{position:fixed;pointer-events:none;font:700 22px "Inter Tight";color:var(--up);animation:pop .9s ease-out forwards;z-index:8}
+@keyframes pop{to{transform:translateY(-70px);opacity:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <h1>Il tuo Sales Score</h1>
+    <div class="lvl" id="lvl"><b>1</b><span>Rookie</span></div>
+  </div>
+  <div class="grid">
+    <section>
+      <div class="big" id="total">0<small>pt</small></div>
+      <div class="delta" id="delta">Nessuna attività oggi</div>
+      <div id="chart"><div id="tip"></div><svg id="svg" aria-label="Andamento del punteggio cumulato"></svg></div>
+      <div class="ranges" id="ranges"></div>
+      <div class="cli">
+        <input id="client" list="clist" placeholder="Cliente (opzionale)" autocomplete="off" aria-label="Cliente">
+        <datalist id="clist"></datalist>
+      </div>
+      <div class="acts" id="acts"></div>
+      <div id="note">Caricamento dei tuoi dati…</div>
+    </section>
+    <aside class="side">
+      <div class="card goal">
+        <div class="ring"><svg width="120" height="120" viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="var(--line)" stroke-width="12"/><circle id="arc" cx="60" cy="60" r="52" fill="none" stroke="var(--acc)" stroke-width="12" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7" style="transition:stroke-dashoffset .5s"/></svg><div id="ringtxt">0<small>di 40 pt</small></div></div>
+        <div>
+          <h2 id="goalh">Obiettivo di oggi</h2>
+          <div class="mute" id="goalsub">Fai il primo tap della giornata.</div>
+          <div class="set"><label for="goal">Punti al giorno</label><input id="goal" type="number" min="5" max="500" step="5" value="40"></div>
+        </div>
+      </div>
+      <div class="card stats">
+        <div class="stat"><b id="streak">0</b><span>giorni di fila</span></div>
+        <div class="stat"><b id="best">0</b><span>record di serie</span></div>
+        <div class="stat"><b id="wk">0</b><span>punti questa settimana</span></div>
+        <div class="stat"><b id="wkd" class="flat">–</b><span>vs settimana scorsa</span></div>
+      </div>
+      <div class="card">
+        <h2>Livello <span id="lvn">1</span></h2>
+        <div class="mute" id="lvtxt">0 / 100 pt al prossimo livello</div>
+        <div class="bar"><i id="lvbar" style="width:0"></i></div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="lower">
+    <div class="card">
+      <h2>Questa settimana vs la scorsa</h2>
+      <div id="cmp"></div>
+      <div class="mute">Barra piena: questa settimana. Barra chiara: settimana scorsa.</div>
+    </div>
+    <div class="card">
+      <h2>Clienti più seguiti</h2>
+      <ul class="clients" id="clients"></ul>
+    </div>
+    <div class="card">
+      <h2>Ultime attività</h2>
+      <ul class="feed" id="feed"></ul>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <h2>Badge</h2>
+    <div class="badges" id="badges"></div>
+  </div>
+</main>
+<div id="toast" role="status"><span id="tmsg"></span><button id="undo">Annulla</button></div>
+
+<script>
+{
+const T = {
+  visit:{n:'Visita',p:10,c:'#21d07a',svg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg>'},
+  call:{n:'Chiamata',p:5,c:'#4da3ff',svg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>'},
+  wa:{n:'WhatsApp',p:3,c:'#25d366',svg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.7-4.9A8.5 8.5 0 1 1 8 19.6z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-1.8-1.8l.8-1-1-2z"/></svg>'},
+  mail:{n:'Email',p:2,c:'#ffb020',svg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>'}
+};
+const LEVELS = ['Rookie','Esploratore','Cacciatore','Closer','Rainmaker','Top Gun','Leggenda'];
+const BADGES = [
+  {id:'first',n:'Primo passo',d:'Prima attività',ok:s=>s.count>=1},
+  {id:'goal',n:'Obiettivo centrato',d:'Goal giornaliero raggiunto',ok:s=>s.goalDays>=1},
+  {id:'s3',n:'Serie di 3',d:'3 giorni di fila',ok:s=>s.best>=3},
+  {id:'s10',n:'Serie di 10',d:'10 giorni di fila',ok:s=>s.best>=10},
+  {id:'road',n:'On the road',d:'25 visite',ok:s=>s.by.visit>=25},
+  {id:'phone',n:'Telefono caldo',d:'50 chiamate',ok:s=>s.by.call>=50},
+  {id:'mix',n:'Omnicanale',d:'4 canali in un giorno',ok:s=>s.mixDay},
+  {id:'100',n:'Centurione',d:'100 punti in un giorno',ok:s=>s.maxDay>=100},
+  {id:'k1',n:'Mille punti',d:'1.000 punti totali',ok:s=>s.total>=1000},
+  {id:'cl20',n:'Rete ampia',d:'20 clienti diversi',ok:s=>s.clients>=20}
+];
+const MEDAL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="14" r="6"/><path d="M8.5 9 6 2h4l2 4 2-4h4l-2.5 7"/><path d="m12 11.5.9 1.8 2 .3-1.5 1.4.4 2-1.8-1-1.8 1 .4-2-1.5-1.4 2-.3z"/></svg>';
+const RANGES = [['1S',7],['1M',30],['3M',90],['1A',365],['Max',0]];
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad = n => String(n).padStart(2,'0');
+const dkey = d => d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parseKey = k => {const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
+const addDays = (d,n) => {const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const fmt = n => n.toLocaleString('it-IT');
+const LS = {get(k,f){try{const v=localStorage.getItem('ss_'+k);return v?JSON.parse(v):f}catch{return f}},set(k,v){try{localStorage.setItem('ss_'+k,JSON.stringify(v))}catch{}}};
+
+// state
+let remote = {};               // dayKey -> items confirmed in db
+let pending = LS.get('pending',[]); // items not yet confirmed in db
+let removed = new Set();       // ids deleted locally, waiting for write
+let settings = {goal:LS.get('goal',40)};
+let db = null, uid = null, ready = false, local = false;
+let range = LS.get('range',30), lastAdd = null, tt;
+
+const allItems = () => {
+  const m = new Map();
+  for (const k in remote) for (const it of remote[k]) m.set(it.id,it);
+  for (const it of pending) m.set(it.id,it);
+  return [...m.values()].filter(i=>!removed.has(i.id)).sort((a,b)=>a.ts-b.ts);
+};
+
+function stats(items){
+  const days = {}; const by = {visit:0,call:0,wa:0,mail:0}; const cl = {};
+  let total = 0;
+  for (const it of items){
+    const k = dkey(new Date(it.ts)); const p = T[it.t]?.p||0;
+    (days[k] ||= {pts:0,types:new Set()}); days[k].pts += p; days[k].types.add(it.t);
+    by[it.t] = (by[it.t]||0)+1; total += p;
+    if (it.c){const key=it.c.trim().toLowerCase(); (cl[key] ||= {n:it.c.trim(),c:0,pts:0,last:0}); cl[key].c++; cl[key].pts+=p; cl[key].last=Math.max(cl[key].last,it.ts)}
+  }
+  const today = new Date(); const tk = dkey(today);
+  // streak: consecutive active days ending today (or yesterday if today still empty)
+  let streak = 0, d = days[tk] ? today : addDays(today,-1);
+  while (days[dkey(d)]) {streak++; d = addDays(d,-1)}
+  let best = 0, run = 0, prev = null;
+  for (const k of Object.keys(days).sort()){
+    const cur = parseKey(k);
+    run = prev && dkey(addDays(prev,1))===k ? run+1 : 1; best = Math.max(best,run); prev = cur;
+  }
+  const vals = Object.values(days);
+  return {days,by,cl,total,count:items.length,streak,best,
+    goalDays:vals.filter(v=>v.pts>=settings.goal).length,
+    maxDay:Math.max(0,...vals.map(v=>v.pts)),
+    mixDay:vals.some(v=>v.types.size>=4),
+    clients:Object.keys(cl).length};
+}
+
+function weekStart(d){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());const w=(x.getDay()+6)%7;return addDays(x,-w)}
+
+function render(){
+  const items = allItems(); const s = stats(items);
+  const today = new Date(); const tk = dkey(today);
+  const tp = s.days[tk]?.pts||0;
+  // header number
+  $('total').innerHTML = fmt(s.total)+'<small>pt</small>';
+  const base = s.total - tp;
+  const pct = base>0 ? (tp/base*100) : 0;
+  $('delta').className = 'delta '+(tp>0?'up':'flat');
+  $('delta').textContent = tp>0 ? `▲ +${fmt(tp)} pt oggi`+(base>0?` (+${pct.toLocaleString('it-IT',{maximumFractionDigits:1})}%)`:'') : 'Nessuna attività oggi';
+  // level: each level needs 100*n pt more
+  let lv=1, need=100, acc=s.total;
+  while (acc>=need){acc-=need; lv++; need=Math.round(need*1.35)}
+  const name = LEVELS[Math.min(LEVELS.length-1,Math.floor((lv-1)/2))];
+  $('lvl').innerHTML = `<b>${lv}</b><span>${name}</span>`;
+  $('lvn').textContent = lv+' · '+name;
+  $('lvtxt').textContent = `${fmt(acc)} / ${fmt(need)} pt al prossimo livello`;
+  $('lvbar').style.width = (acc/need*100)+'%';
+  // ring
+  const g = settings.goal, r = Math.min(1,tp/g);
+  $('arc').style.strokeDashoffset = 326.7*(1-r);
+  $('ringtxt').innerHTML = `${fmt(tp)}<small>di ${fmt(g)} pt</small>`;
+  $('goalsub').textContent = tp>=g ? 'Centrato. Ogni punto in più è margine.' : tp>0 ? `Mancano ${g-tp} pt: ${Math.ceil((g-tp)/10)} visite o ${Math.ceil((g-tp)/5)} chiamate.` : 'Fai il primo tap della giornata.';
+  // stats
+  $('streak').textContent = s.streak; $('best').textContent = s.best;
+  const ws = weekStart(today), pws = addDays(ws,-7);
+  const dow = Math.round((dkey(today)===dkey(ws)?0:(today-ws)/864e5));
+  const wkItems = items.filter(i=>i.ts>=ws.getTime());
+  const pwItems = items.filter(i=>i.ts>=pws.getTime() && i.ts<addDays(pws,dow+1).getTime()); // same days of last week
+  const pwFull = items.filter(i=>i.ts>=pws.getTime() && i.ts<ws.getTime());
+  const sum = a => a.reduce((t,i)=>t+(T[i.t]?.p||0),0);
+  const w = sum(wkItems), pw = sum(pwItems);
+  $('wk').textContent = fmt(w);
+  const wd = pw ? Math.round((w-pw)/pw*100) : null;
+  $('wkd').className = wd===null?'flat':wd>=0?'up':'down';
+  $('wkd').textContent = wd===null ? (w?'nuovo':'–') : (wd>=0?'+':'')+wd+'%';
+  // compare bars (counts per type, this week vs full last week)
+  const cnt = (a,t)=>a.filter(i=>i.t===t).length;
+  const mx = Math.max(1,...Object.keys(T).flatMap(t=>[cnt(wkItems,t),cnt(pwFull,t)]));
+  $('cmp').innerHTML = Object.entries(T).map(([k,v])=>{const a=cnt(wkItems,k),b=cnt(pwFull,k);
+    return `<div class="row"><span>${v.n}</span><div class="tw"><i style="width:${a/mx*100}%;min-width:${a?6:0}px;background:${v.c}"></i><i class="prev" style="width:${b/mx*100}%;min-width:${b?6:0}px"></i></div><b class="${a>b?'up':a<b?'down':'flat'}">${a} / ${b}</b></div>`}).join('');
+  // clients
+  const cls = Object.values(s.cl).sort((a,b)=>b.pts-a.pts).slice(0,6);
+  $('clients').innerHTML = cls.length ? cls.map(c=>{const ago=Math.floor((today-new Date(c.last))/864e5);
+    return `<li><div class="grow"><b>${esc(c.n)}</b><span>${c.c} interazioni · ultimo contatto ${ago===0?'oggi':ago===1?'ieri':ago+' giorni fa'}</span></div><span class="pts">${fmt(c.pts)} pt</span></li>`}).join('')
+    : '<li class="empty">Scrivi il nome del cliente prima del tap e qui vedrai con chi stai costruendo la relazione.</li>';
+  $('clist').innerHTML = Object.values(s.cl).map(c=>`<option value="${esc(c.n)}">`).join('');
+  // feed
+  const recent = items.slice(-8).reverse();
+  $('feed').innerHTML = recent.length ? recent.map(i=>{const v=T[i.t]||T.mail;const d=new Date(i.ts);
+    const when = dkey(d)===tk ? 'oggi '+pad(d.getHours())+':'+pad(d.getMinutes()) : d.toLocaleDateString('it-IT',{day:'numeric',month:'short'});
+    return `<li><span class="ic" style="color:${v.c}">${v.svg}</span><div class="grow"><b>${v.n}${i.c?' · '+esc(i.c):''}</b><span>${when}</span></div><span class="pts">+${v.p}</span><button class="del" data-id="${esc(i.id)}" aria-label="Elimina">×</button></li>`}).join('')
+    : '<li class="empty">Nessuna attività ancora. Il primo tap è quello che conta.</li>';
+  // badges
+  $('badges').innerHTML = BADGES.map(b=>`<div class="bdg${b.ok(s)?' on':''}" title="${b.d}">${MEDAL}<b>${b.n}</b><br>${b.d}</div>`).join('');
+  drawChart(s);
+}
+
+// chart
+let pts = [];
+function drawChart(s){
+  const svg = $('svg'); const W = svg.clientWidth||600, H = svg.clientHeight||280;
+  const keys = Object.keys(s.days).sort();
+  const today = new Date();
+  let start;
+  if (range) start = addDays(today,-(range-1));
+  else start = keys.length ? parseKey(keys[0]) : addDays(today,-6);
+  if (!range && (today-start)/864e5<6) start = addDays(today,-6);
+  // cumulative up to start
+  const sk = dkey(start);
+  let cum = keys.filter(k=>k<sk).reduce((t,k)=>t+s.days[k].pts,0);
+  pts = [];
+  for (let d=new Date(start); dkey(d)<=dkey(today); d=addDays(d,1)){const k=dkey(d); cum+=s.days[k]?.pts||0; pts.push({k,v:cum,day:s.days[k]?.pts||0})}
+  const v0 = pts[0].v - pts[0].day, v1 = pts[pts.length-1].v;
+  const lo = Math.min(v0,...pts.map(p=>p.v)), hi = Math.max(v1,lo+10);
+  const pad = 30;
+  const x = i => pts.length===1 ? W/2 : 4 + i*(W-8)/(pts.length-1);
+  const y = v => pad + (H-pad*1.6)*(1-(v-lo)/(hi-lo||1));
+  pts.forEach((p,i)=>{p.x=x(i);p.y=y(p.v)});
+  const up = v1>=v0 && v1>0;
+  const col = v1>v0 ? 'var(--up)' : 'var(--mute)';
+  const line = pts.map((p,i)=>(i?'L':'M')+p.x.toFixed(1)+' '+p.y.toFixed(1)).join(' ');
+  const base = y(v0);
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  svg.innerHTML = `<defs><linearGradient id="gf" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${v1>v0?'#21d07a':'#8e939b'}" stop-opacity=".28"/><stop offset="1" stop-color="${v1>v0?'#21d07a':'#8e939b'}" stop-opacity="0"/></linearGradient></defs>
+    <line x1="0" x2="${W}" y1="${base}" y2="${base}" stroke="var(--mute)" stroke-dasharray="2 5" stroke-width="1"/>
+    <path d="${line} L${pts.at(-1).x} ${H} L${pts[0].x} ${H}Z" fill="url(#gf)"/>
+    <path d="${line}" fill="none" stroke="${col}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+    <line id="cur" y1="${pad-6}" y2="${H}" stroke="var(--mute)" stroke-width="1" visibility="hidden"/>
+    <circle id="dot" r="5" fill="${col}" cx="${pts.at(-1).x}" cy="${pts.at(-1).y}"/>`;
+  $('tip').textContent = '';
+  const gain = v1-v0;
+  if (!scrubbing) setRangeDelta(gain, v0);
+}
+let scrubbing = false;
+function setRangeDelta(gain,v0){
+  const lbl = RANGES.find(r=>r[1]===range)?.[0];
+  const span = {'1S':'ultima settimana','1M':'ultimo mese','3M':'ultimi 3 mesi','1A':'ultimo anno','Max':'da sempre'}[lbl];
+  $('tip').textContent = gain>0 ? `+${fmt(gain)} pt ${span}`+(v0>0?` · +${(gain/v0*100).toLocaleString('it-IT',{maximumFractionDigits:1})}%`:'') : `Piatto nel periodo: ${span}`;
+  $('tip').style.left = '50%';
+}
+function scrub(e){
+  if (!pts.length) return;
+  const r = $('svg').getBoundingClientRect(); const px = (e.clientX-r.left)*( ($('svg').clientWidth||r.width)/r.width);
+  let p = pts.reduce((a,b)=>Math.abs(b.x-px)<Math.abs(a.x-px)?b:a);
+  scrubbing = true;
+  const cur=$('cur'),dot=$('dot'); if(!cur) return;
+  cur.setAttribute('x1',p.x);cur.setAttribute('x2',p.x);cur.setAttribute('visibility','visible');
+  dot.setAttribute('cx',p.x);dot.setAttribute('cy',p.y);
+  const d = parseKey(p.k);
+  $('tip').textContent = d.toLocaleDateString('it-IT',{weekday:'short',day:'numeric',month:'short'})+' · '+fmt(p.v)+' pt'+(p.day?` (+${p.day})`:'');
+  $('tip').style.left = Math.min(Math.max(p.x,90),r.width-90)+'px';
+  $('total').innerHTML = fmt(p.v)+'<small>pt</small>';
+}
+function endScrub(){ if(!scrubbing) return; scrubbing=false; render(); }
+const ch = $('chart');
+ch.addEventListener('pointermove',scrub);
+ch.addEventListener('pointerdown',scrub);
+ch.addEventListener('pointerleave',endScrub);
+ch.addEventListener('pointerup',e=>{ if(e.pointerType!=='mouse') endScrub() });
+const ro = new ResizeObserver(()=>render()); ro.observe(ch);
+
+$('ranges').innerHTML = RANGES.map(([l,d])=>`<button data-r="${d}" aria-pressed="${d===range}">${l}</button>`).join('');
+$('ranges').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;range=+b.dataset.r;LS.set('range',range);
+  for(const x of $('ranges').children)x.setAttribute('aria-pressed',x===b);render()});
+
+$('acts').innerHTML = Object.entries(T).map(([k,v])=>`<button class="act" data-t="${k}" style="color:${v.c}">${v.svg}<span style="color:var(--ink)">${v.n}</span><em>+${v.p} pt</em></button>`).join('');
+
+// persistence
+const chains = {};
+function writeDay(k){
+  if (!ready || local) return Promise.resolve();
+  chains[k] = (chains[k]||Promise.resolve()).then(async()=>{
+    const mine = pending.filter(i=>dkey(new Date(i.ts))===k);
+    const items = [...(remote[k]||[]).filter(i=>!removed.has(i.id)&&!mine.some(m=>m.id===i.id)),...mine].sort((a,b)=>a.ts-b.ts);
+    const ref = db.collection('data/users/'+uid).doc(k);
+    try{
+      if (items.length) await ref.set({items}); else await ref.delete();
+      remote[k] = items;
+      const ids = new Set(mine.map(i=>i.id));
+      pending = pending.filter(i=>!ids.has(i.id)); LS.set('pending',pending);
+      for (const i of [...removed]) if (!items.some(x=>x.id===i)) removed.delete(i);
+    }catch(e){ $('note').textContent = e?.code==='quota_exceeded' ? 'Spazio pieno: elimina vecchie attività per salvarne di nuove.' : 'Salvataggio non riuscito, riprovo al prossimo tap.'; }
+  });
+  return chains[k];
+}
+
+function log(t){
+  const c = $('client').value.trim().slice(0,80);
+  const it = {id:Date.now().toString(36)+Math.random().toString(36).slice(2,6), t, ts:Date.now()};
+  if (c) it.c = c;
+  pending.push(it); LS.set('pending',pending);
+  lastAdd = it;
+  writeDay(dkey(new Date(it.ts)));
+  const before = stats(allItems().filter(i=>i.id!==it.id));
+  render();
+  const after = stats(allItems());
+  let msg = `${T[t].n}${c?' · '+c:''} +${T[t].p} pt`;
+  const tk = dkey(new Date());
+  if ((before.days[tk]?.pts||0) < settings.goal && (after.days[tk]?.pts||0) >= settings.goal) msg = 'Obiettivo del giorno centrato';
+  const nb = BADGES.find(b=>!b.ok(before)&&b.ok(after)); if (nb) msg = 'Nuovo badge: '+nb.n;
+  toast(msg, true);
+}
+function remove(id){
+  const p = pending.find(i=>i.id===id);
+  const it = p || allItems().find(i=>i.id===id); if(!it) return;
+  if (p){ pending = pending.filter(i=>i.id!==id); LS.set('pending',pending); }
+  removed.add(id);
+  if (!p || ready) writeDay(dkey(new Date(it.ts)));
+  if (local) removed.delete(id);
+  render();
+}
+function toast(m,undo){
+  $('tmsg').textContent = m; $('undo').hidden = !undo; $('toast').classList.add('show');
+  clearTimeout(tt); tt = setTimeout(()=>$('toast').classList.remove('show'),3500);
+}
+
+$('acts').addEventListener('click',e=>{
+  const b = e.target.closest('.act'); if(!b||b.disabled) return;
+  log(b.dataset.t);
+  const r = b.getBoundingClientRect(); const s = document.createElement('div');
+  s.className='pop'; s.textContent='+'+T[b.dataset.t].p; s.style.left=(r.left+r.width/2-16)+'px'; s.style.top=(r.top-6)+'px';
+  document.body.appendChild(s); setTimeout(()=>s.remove(),950);
+  try{navigator.vibrate?.(18)}catch{}
+});
+$('undo').addEventListener('click',()=>{ if(lastAdd){ remove(lastAdd.id); lastAdd=null; } $('toast').classList.remove('show'); });
+$('feed').addEventListener('click',e=>{ const b=e.target.closest('.del'); if(b) remove(b.dataset.id); });
+$('goal').value = settings.goal;
+$('goal').addEventListener('change',async()=>{
+  const v = Math.max(5,Math.min(500,Math.round(+$('goal').value||40))); $('goal').value=v; settings.goal=v; LS.set('goal',v); render();
+  if (ready && !local) try{ await db.doc('data/users/'+uid+'/settings').set({goal:v}) }catch{}
+});
+
+function goLocal(why){
+  local = true; ready = true;
+  $('note').textContent = why;
+  render();
+}
+
+render();
+(async()=>{
+  const timer = setTimeout(()=>{ if(!ready) $('note').textContent = 'I dati salvati non rispondono ancora: i tap restano su questo dispositivo e si sincronizzano appena possibile.' },10000);
+  try{
+    const C = window.claude;
+    db = C?.use ? await C.use('db') : null;
+    const user = C?.use ? await C.use('user') : null;
+    uid = user ? await user.id() : null;
+  }catch{ db = null }
+  if (!db || !uid){ clearTimeout(timer); goLocal('Modalità locale: i dati restano in questo browser.'); return; }
+  db.collection('data/users/'+uid).onSnapshot(snap=>{
+    const r = {};
+    for (const d of snap.docs){
+      const v = d.data();
+      if (d.id==='settings'){ if(v?.goal){settings.goal=v.goal; $('goal').value=v.goal; LS.set('goal',v.goal)} continue; }
+      if (Array.isArray(v?.items)) r[d.id] = v.items.filter(i=>i&&typeof i.id==='string'&&T[i.t]&&typeof i.ts==='number');
+    }
+    remote = r;
+    if (!snap.metadata.fromCache && !ready){
+      ready = true; clearTimeout(timer);
+      $('note').textContent = 'Sincronizzato sul tuo account: lo vedi solo tu, da qualsiasi dispositivo.';
+      // push anything tapped before sync
+      for (const k of new Set(pending.map(i=>dkey(new Date(i.ts))))) writeDay(k);
+    }
+    if (!scrubbing) render();
+  }, err=>{ clearTimeout(timer); goLocal('Sincronizzazione non disponibile: i dati restano in questo browser.'); });
+})();
+}
+</script>
+</body>
+</html>
