@@ -1,4 +1,4 @@
-// Sales Score: punti di oggi verso l'obiettivo, tap per visite, chiamate, WhatsApp, email, e due spunte del giorno (sport, meditazione).
+// Sales Score: punti di oggi verso l'obiettivo, tap per visite, chiamate, WhatsApp, email, e quattro spunte del giorno (sport, meditazione, affetti, studiare).
 const settingsOf = ctx => ctx.settings ?? Object.fromEntries(Object.entries(widget.settings).map(([key, s]) => [key, s.default]));
 const P = (light, dark) => ({ light, dark });
 const GREEN = "#21D07A", DARKINK = "#04140B";
@@ -8,7 +8,7 @@ const TYPES = [
   { k: "wa", n: "WhatsApp", p: 3, icon: "chat-circle" },
   { k: "mail", n: "Email", p: 2, icon: "envelope" },
 ];
-const HABITS = [{ k: "sport", n: "Sport", icon: "barbell" }, { k: "med", n: "Meditazione", icon: "flower-lotus" }];
+const HABITS = [{ k: "sport", n: "Sport", icon: "barbell" }, { k: "med", n: "Meditazione", icon: "flower-lotus" }, { k: "love", n: "Affetti", icon: "heart" }, { k: "study", n: "Studiare", icon: "book-open" }];
 const key = (ms, tz) => new Intl.DateTimeFormat("en-CA", { timeZone: tz }).format(new Date(ms));
 
 // from start.js, as they are
@@ -93,7 +93,9 @@ widget = {
       : HStack({ spacing: 8, maxWidth: "infinity", margin: { horizontal: -4 } }, TYPES.map(tileBtn));
     const habit = (h, words, side) => { const on = !!d[h.k]; return Button({ action: "habit", args: { k: h.k } }, HStack({ spacing: 6, height: side, maxWidth: words ? "infinity" : side, padding: words ? { leading: 12, trailing: 16 } : 0, background: on ? GREEN : WELL, cornerRadius: side / 2, label: words ? undefined : h.n + (on ? ", fatto" : ", da fare") },
       Icon(on ? "check-circle" : h.icon, { font: 17, weight: "semibold", style: on ? "fill" : undefined, color: on ? DARKINK : INK, label: words ? (on ? "Fatto" : "Da fare") : undefined }), words ? t(h.n, 13, "semibold", { color: on ? DARKINK : INK }) : null)); };
-    const habitsRow = (side, words) => HStack({ spacing: 8, maxWidth: "infinity", margin: { horizontal: -4, bottom: -4 } }, HABITS.map(h => habit(h, words, side)), words ? null : undo(side));
+    const habitsRow = (side, words) => words
+      ? VStack({ spacing: 8, maxWidth: "infinity", margin: { horizontal: -4, bottom: -4 } }, HStack({ spacing: 8 }, habit(HABITS[0], true, side), habit(HABITS[1], true, side)), HStack({ spacing: 8 }, habit(HABITS[2], true, side), habit(HABITS[3], true, side)))
+      : HStack({ spacing: 8, maxWidth: "infinity", margin: { horizontal: -4, bottom: -4 } }, HABITS.map(h => habit(h, false, side)));
     const say = () => HStack({ spacing: 8, align: "top" }, VStack({ align: "leading", spacing: 6, maxWidth: "infinity", frameAlign: "leading" },
       second("Punti oggi"), t(left, 15, "semibold", { contentTransition: "numericText" }),
       showRun ? second(run === 1 ? "1 giorno di fila" : run + " giorni di fila", 15) : null), HStack({ margin: { top: -4, trailing: -4 } }, undo(32)));
@@ -106,7 +108,7 @@ widget = {
     const dotsRow = (label, data) => HStack({ spacing: 12, maxWidth: "infinity" }, second(label, 13, { width: 96, frameAlign: "leading" }),
       Dots({ data, columns: 14, gap: 0.3, color: GREEN, empty: TRACK, today: 13, maxWidth: "infinity" }));
     const history = () => VStack({ align: "leading", spacing: 10, maxWidth: "infinity" }, t("Ultimi 14 giorni", 15, "semibold"),
-      dotsRow("Obiettivo", days14.map(x => Math.min(1, (x.p || 0) / g))), dotsRow("Sport", days14.map(x => (x.sport ? 1 : 0))), dotsRow("Meditazione", days14.map(x => (x.med ? 1 : 0))));
+      dotsRow("Obiettivo", days14.map(x => Math.min(1, (x.p || 0) / g))), HABITS.map(h => dotsRow(h.n, days14.map(x => (x[h.k] ? 1 : 0)))));
     const card = { ...root, spacing: 0, align: "leading" };
 
     if (f === "small") return VStack(card,
@@ -114,13 +116,13 @@ widget = {
         second("Punti oggi", 13), t(n, 34, "bold", { contentTransition: "numericText", accentable: true }), second("su " + g, 13)), ring(34, 6)),
       gap, HStack({ spacing: 8, maxWidth: "infinity", margin: { horizontal: -4, bottom: -4 } }, main("+10", "add", { t: "visit" }, { icon: "map-pin", maxWidth: "infinity", padding: { horizontal: 8 }, label: "Visita, più 10 punti" }), undo(36)));
     if (f === "medium") return HStack({ ...card, spacing: 16, align: "center" }, HStack({ margin: { vertical: -4, leading: -4 } }, dial(H - 32)),
-      VStack({ spacing: 8, ...FULL, align: "leading" }, t(left, 15, "semibold", { contentTransition: "numericText", maxWidth: "infinity", frameAlign: "leading" }), sales(false), Spacer({ minLength: 0 }), habitsRow(32, false)));
+      VStack({ spacing: 8, ...FULL, align: "leading" }, HStack({ spacing: 8 }, t(left, 15, "semibold", { contentTransition: "numericText", maxWidth: "infinity", frameAlign: "leading" }), HStack({ margin: { top: -4, trailing: -4 } }, undo(32))), sales(false), Spacer({ minLength: 0 }), habitsRow(32, false)));
     if (f === "extraWide") return HStack({ ...card, spacing: 32, align: "top" },
       VStack({ spacing: 0, ...FULL, align: "leading" }, HStack({ spacing: 20 }, dial(104), say()), gap, sales(true), Spacer({ minLength: 8 }), habitsRow(40, true)),
-      VStack({ spacing: 0, ...FULL, align: "leading" }, t("Settimana", 15, "semibold"), Spacer({ minLength: 8 }), week(96), gap, history()));
+      VStack({ spacing: 0, ...FULL, align: "leading" }, t("Settimana", 15, "semibold"), Spacer({ minLength: 8 }), week(64), gap, history()));
     const big = f === "extraLarge";
     return VStack(card,
-      HStack({ spacing: 20 }, dial(big ? 112 : 104), say()), gap, week(big ? 64 : 28), gap,
+      HStack({ spacing: 20 }, dial(big ? 112 : 104), say()), gap,
       big ? [history(), gap] : null,
       sales(true), Spacer({ minLength: 8 }), habitsRow(40, true));
   },
